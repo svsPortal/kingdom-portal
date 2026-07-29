@@ -2,327 +2,152 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#08111f">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
   <title>王国運営ポータル</title>
-  <style>
-:root{--bg:#07101d;--panel:#0f1c2f;--panel2:#15243b;--line:#253955;--text:#eef5ff;--muted:#9fb0c8;--blue:#6fa8ff;--cyan:#72d8ff;--green:#63d894;--yellow:#f1c75b;--red:#ff7c86;--shadow:0 16px 40px rgba(0,0,0,.22)}
-*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at top right,#122b4a 0,transparent 38%),linear-gradient(180deg,#08111f,#0b1728);min-height:100vh}.app-shell{width:min(100%,1100px);margin:auto;min-height:100vh;padding-bottom:94px}.top-header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 16px 14px;background:rgba(7,16,29,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}h1,h2,h3,p{margin-top:0}.top-header h1{font-size:21px;margin-bottom:0}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--cyan);font-weight:800;margin-bottom:5px}.icon-button,.back-button{width:42px;height:42px;border:1px solid var(--line);background:var(--panel);color:white;border-radius:13px;font-size:18px}.main-content{padding:16px}.page{display:none}.page.active{display:block}.hero-card,.content-card,.notice-card,.task-card,.rule-card,.minute-card,.menu-card,.stat-card{background:linear-gradient(145deg,rgba(22,37,60,.98),rgba(13,27,45,.98));border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.hero-card{padding:22px;margin-bottom:24px}.status-dot{display:inline-block;width:8px;height:8px;background:var(--green);border-radius:50%;margin-right:7px;box-shadow:0 0 0 5px rgba(99,216,148,.12)}.hero-card h2{font-size:15px;color:var(--muted);margin:24px 0 4px}.hero-date{font-size:29px;font-weight:850;margin-bottom:18px}.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.primary-button,.secondary-button,.danger-button,.text-button{border:0;border-radius:12px;padding:12px 14px;font-weight:750;cursor:pointer}.primary-button{background:linear-gradient(135deg,var(--blue),#4d7ff1);color:white}.secondary-button{background:#172943;color:#dfeeff;border:1px solid #315071}.danger-button{background:#381b25;color:#ffb6bd;border:1px solid #7c3948;margin-top:18px}.text-button{background:transparent;color:var(--cyan);padding:6px}.full{width:100%}.section-header,.page-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px}.section-header{margin:22px 2px 12px}.section-header h2,.page-toolbar h2{font-size:18px;margin-bottom:0}.page-toolbar{margin-bottom:16px}.page-toolbar>div{flex:1}.stack{display:grid;gap:12px}.notice-card,.task-card,.rule-card,.minute-card,.content-card{padding:16px}.notice-card{border-left:4px solid var(--blue)}.notice-card.important{border-left-color:var(--yellow)}.notice-card h3,.task-card h3,.rule-card h3,.minute-card h3{font-size:16px;margin-bottom:7px}.muted,.notice-card p,.task-card p,.rule-card p,.minute-card p,small{color:var(--muted)}.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat-card{padding:15px}.stat-card span,.stat-card small{display:block;font-size:12px}.stat-card strong{display:block;font-size:28px;margin:4px 0}.task-meta,.rule-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.pill{display:inline-flex;align-items:center;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:800;border:1px solid}.pill.high,.pill.important{color:#ffbcc3;border-color:#7a3944;background:#351923}.pill.medium,.pill.warning{color:#ffe298;border-color:#7e6728;background:#362d14}.pill.low,.pill.info{color:#bbdcff;border-color:#355e88;background:#152d48}.pill.done{color:#b7f3cc;border-color:#347451;background:#153323}.task-footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.compact-select,input,textarea,select{background:#0b1728;color:white;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}.compact-select{width:auto;padding:9px 12px}.rule-card .category{font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:.08em}.minute-card ul{padding-left:20px;margin-bottom:0}.menu-card{overflow:hidden}.menu-card button{width:100%;display:grid;grid-template-columns:36px 1fr 20px;gap:10px;align-items:center;text-align:left;border:0;background:transparent;color:white;padding:17px;border-bottom:1px solid var(--line)}.menu-card button:last-child{border-bottom:0}.menu-card button div{display:grid;gap:3px}.menu-card button small{font-size:11px}.timeline{border-left:2px solid #345a84;margin-left:10px;padding-left:20px;display:grid;gap:18px}.timeline article{position:relative}.timeline article:before{content:"";position:absolute;left:-27px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--cyan)}dl{display:grid;gap:10px;margin-bottom:0}dl div{display:flex;justify-content:space-between;gap:12px;padding-bottom:9px;border-bottom:1px solid var(--line)}dt{color:var(--muted)}dd{margin:0;text-align:right}.centered{text-align:center}.lock-icon{font-size:42px;margin-bottom:10px}.error-text{color:var(--red);min-height:20px}.hidden{display:none!important}.admin-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}.admin-tabs button{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 4px;border-radius:10px;font-size:12px}.admin-tabs button.active{background:#193455;color:white;border-color:#4b79a8}.admin-form{display:none;gap:11px;background:var(--panel);border:1px solid var(--line);padding:15px;border-radius:16px}.admin-form.active{display:grid}.two-column{display:grid;grid-template-columns:1fr 1fr;gap:10px}textarea{min-height:110px;resize:vertical}.bottom-nav{position:fixed;z-index:30;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,1100px);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(8,17,31,.95);backdrop-filter:blur(18px);border-top:1px solid var(--line)}.bottom-nav button{border:0;background:transparent;color:var(--muted);display:grid;gap:3px;place-items:center;padding:6px 2px;border-radius:12px}.bottom-nav button span{font-size:19px}.bottom-nav button small{font-size:10px}.bottom-nav button.active{color:white;background:#172943}.bottom-nav button.active small{color:white}dialog{width:min(92%,520px);max-height:80vh;background:#0e1b2e;color:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}dialog::backdrop{background:rgba(0,0,0,.72)}.dialog-close{float:right;border:0;background:transparent;color:white;font-size:26px}.delete-button{border:0;background:#3b1b25;color:#ffb8bf;border-radius:10px;padding:8px 10px}.empty-state{text-align:center;padding:28px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
-@media(min-width:760px){.main-content{padding:24px}.hero-card{padding:28px}.stat-grid{grid-template-columns:repeat(4,1fr)}.page[data-page="home"]>.stack,.page[data-page="tasks"]>.stack,.page[data-page="rules"]>.stack,.page[data-page="minutes"]>.stack{grid-template-columns:repeat(2,1fr)}.top-header{padding-left:24px;padding-right:24px}}
-
-button,select,input,textarea{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button{min-height:44px}
-.dialog-fallback{display:block;position:fixed;z-index:100;inset:8vh 4%;margin:auto;overflow:auto}
-@media(max-width:420px){
-  .main-content{padding:12px}
-  .top-header{padding:14px 12px 12px}
-  .top-header h1{font-size:19px}
-  .hero-card,.content-card,.notice-card,.task-card,.rule-card,.minute-card{border-radius:15px;padding:14px}
-  .hero-date{font-size:25px}
-  .admin-tabs{grid-template-columns:1fr 1fr}
-  .two-column{grid-template-columns:1fr}
-  .bottom-nav{padding-left:4px;padding-right:4px}
-  .bottom-nav button{padding:7px 1px}
-  .compact-select{max-width:44vw}
-}
-
-.refresh-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:10px 12px;background:rgba(15,28,47,.9);border:1px solid var(--line);border-radius:14px}.refresh-info{min-width:0}.refresh-info strong,.refresh-info small{display:block}.refresh-info strong{font-size:12px}.refresh-info small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.refresh-button{flex:0 0 auto;border:1px solid #315071;background:#172943;color:#dfeeff;border-radius:11px;padding:9px 12px;font-weight:750}.session-overlay{position:fixed;z-index:999;inset:0;display:none;place-items:center;padding:20px;background:rgba(3,8,15,.94);backdrop-filter:blur(12px)}.session-overlay.active{display:grid}.session-box{width:min(100%,440px);background:linear-gradient(145deg,#17263e,#0d1b2d);border:1px solid var(--line);border-radius:20px;padding:24px;text-align:center;box-shadow:var(--shadow)}.session-box .lock-icon{font-size:48px}.session-warning{position:fixed;z-index:80;left:50%;bottom:92px;transform:translateX(-50%);width:min(calc(100% - 24px),520px);display:none;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:#3a2f11;border:1px solid #8a6d23;border-radius:14px;box-shadow:var(--shadow)}.session-warning.active{display:flex}.session-warning p{margin:0;font-size:12px;color:#ffe29b}.session-warning button{border:0;border-radius:10px;background:#ffe29b;color:#241c07;padding:8px 10px;font-weight:800}@media(max-width:420px){.refresh-bar{align-items:flex-start}.refresh-button{padding:8px 10px}.session-warning{bottom:86px}}
-
-</style>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="app-shell">
-    <header class="top-header">
+  <div id="app" class="app-shell">
+    <header class="topbar">
       <div>
         <p class="eyebrow">KINGDOM OPERATIONS</p>
-        <h1 id="pageTitle">王国運営ポータル</h1>
+        <h1>王国運営ポータル</h1>
       </div>
-      <button class="icon-button" id="openNoticeButton" aria-label="お知らせ">🔔</button>
+      <button id="manualRefresh" class="icon-btn" type="button" aria-label="最新情報を取得">↻</button>
     </header>
 
-    <main class="main-content">
-      <div class="refresh-bar" aria-live="polite">
-        <div class="refresh-info">
-          <strong id="refreshStatus">データ更新：サイトを開いた時</strong>
-          <small id="lastRefreshText">最終取得：未取得</small>
+    <main class="content">
+      <section id="home" class="page active" data-page="home">
+        <div class="status-row">
+          <span id="connectionBadge" class="badge info">保存データ表示中</span>
+          <span id="lastUpdated" class="muted">最終取得：未取得</span>
         </div>
-        <button id="manualRefreshButton" class="refresh-button" type="button">↻ 更新</button>
-      </div>
-      <section class="page active" data-page="home">
-        <div class="hero-card">
+
+        <article class="hero-card">
           <div>
-            <span class="status-dot"></span>
-            <span class="muted">王国運営情報を一元管理</span>
+            <span class="badge warning">重要</span>
+            <h2 id="heroTitle">SVSルールを確認してください</h2>
+            <p id="heroText">最新の都市攻撃ルールと王城戦中の禁止エリアを掲載しています。</p>
           </div>
-          <h2>次回 王国VC</h2>
-          <p class="hero-date">8月2日 22:00</p>
-          <div class="hero-actions">
-            <button class="primary-button" data-go="minutes">議事録を見る</button>
-            <button class="secondary-button" data-go="tasks">タスク確認</button>
-          </div>
+          <button class="primary-btn" type="button" data-nav="rules">ルールを見る</button>
+        </article>
+
+        <div class="stats-grid">
+          <article class="stat-card"><span>未完了</span><strong id="openTaskCount">0</strong></article>
+          <article class="stat-card"><span>期限間近</span><strong id="urgentTaskCount">0</strong></article>
+          <article class="stat-card"><span>今月の改定</span><strong id="ruleChangeCount">0</strong></article>
         </div>
 
-        <div class="section-header">
-          <h2>重要なお知らせ</h2>
-          <button class="text-button" data-go="rules">ルールを見る</button>
-        </div>
-        <div id="noticeList" class="stack"></div>
+        <section class="panel">
+          <div class="section-head"><h2>重要なお知らせ</h2><button class="text-btn" data-nav="announcements" type="button">すべて見る</button></div>
+          <div id="homeAnnouncements" class="stack"></div>
+        </section>
 
-        <div class="section-header"><h2>運営状況</h2></div>
-        <div class="stat-grid">
-          <article class="stat-card"><span>未完了</span><strong id="pendingCount">0</strong><small>タスク</small></article>
-          <article class="stat-card"><span>対応中</span><strong id="workingCount">0</strong><small>タスク</small></article>
-          <article class="stat-card"><span>ルール</span><strong id="ruleCount">0</strong><small>登録済み</small></article>
-          <article class="stat-card"><span>議事録</span><strong id="minuteCount">0</strong><small>公開済み</small></article>
-        </div>
-
-        <div class="section-header"><h2>優先タスク</h2><button class="text-button" data-go="tasks">すべて表示</button></div>
-        <div id="priorityTaskList" class="stack"></div>
+        <section class="panel">
+          <div class="section-head"><h2>優先タスク</h2><button class="text-btn" data-nav="tasks" type="button">管理する</button></div>
+          <div id="homeTasks" class="stack"></div>
+        </section>
       </section>
 
-      <section class="page" data-page="tasks">
-        <div class="page-toolbar">
-          <div>
-            <p class="eyebrow">TASKS</p>
-            <h2>王国タスク</h2>
-          </div>
-          <select id="taskFilter" class="compact-select" aria-label="タスク絞り込み">
-            <option value="all">すべて</option>
-            <option value="未着手">未着手</option>
-            <option value="対応中">対応中</option>
-            <option value="確認待ち">確認待ち</option>
-            <option value="完了">完了</option>
-          </select>
-        </div>
+      <section id="tasks" class="page" data-page="tasks">
+        <div class="page-title"><div><p class="eyebrow">TASKS</p><h2>王国タスク</h2></div><select id="taskFilter" class="compact-select"><option value="all">すべて</option><option value="未着手">未着手</option><option value="対応中">対応中</option><option value="確認待ち">確認待ち</option><option value="完了">完了</option></select></div>
         <div id="taskList" class="stack"></div>
       </section>
 
-      <section class="page" data-page="rules">
-        <div class="page-toolbar">
-          <div><p class="eyebrow">RULES</p><h2>鯖ルール</h2></div>
-          <select id="ruleFilter" class="compact-select" aria-label="ルール絞り込み">
-            <option value="all">すべて</option>
-            <option value="SVS">SVS</option>
-            <option value="王城戦">王城戦</option>
-            <option value="都市攻撃">都市攻撃</option>
-            <option value="移民">移民</option>
-          </select>
-        </div>
+      <section id="rules" class="page" data-page="rules">
+        <div class="page-title"><div><p class="eyebrow">RULES</p><h2>鯖ルール</h2></div></div>
+        <div id="ruleCategories" class="chip-row"></div>
         <div id="ruleList" class="stack"></div>
       </section>
 
-      <section class="page" data-page="minutes">
-        <div class="page-toolbar"><div><p class="eyebrow">MINUTES</p><h2>会議議事録</h2></div></div>
-        <div id="minuteList" class="stack"></div>
-      </section>
-
-      <section class="page" data-page="more">
-        <div class="page-toolbar"><div><p class="eyebrow">MORE</p><h2>その他</h2></div></div>
-        <div class="menu-card">
-          <button data-go="history"><span>🕘</span><div><strong>ルール改定履歴</strong><small>変更内容と適用日を確認</small></div><b>›</b></button>
-          <button data-go="events"><span>⚔️</span><div><strong>イベント運営</strong><small>SVS・王城戦の情報</small></div><b>›</b></button>
-          <button data-go="admin"><span>🔐</span><div><strong>管理画面</strong><small>投稿・編集・削除</small></div><b>›</b></button>
-        </div>
-      </section>
-
-      <section class="page" data-page="history">
-        <div class="page-toolbar"><button class="back-button" data-go="more">←</button><div><p class="eyebrow">HISTORY</p><h2>改定履歴</h2></div></div>
+      <section id="history" class="page" data-page="history">
+        <div class="page-title"><div><p class="eyebrow">HISTORY</p><h2>ルール改定履歴</h2></div></div>
         <div id="historyList" class="timeline"></div>
       </section>
 
-      <section class="page" data-page="events">
-        <div class="page-toolbar"><button class="back-button" data-go="more">←</button><div><p class="eyebrow">EVENTS</p><h2>イベント運営</h2></div></div>
-        <div class="stack">
-          <article class="content-card"><span class="pill warning">準備中</span><h3>次回SVS</h3><dl><div><dt>準備期間</dt><dd>8月4日〜8月8日</dd></div><div><dt>戦争フェーズ</dt><dd>8月8日</dd></div><div><dt>対戦王国</dt><dd>未確定</dd></div></dl></article>
-          <article class="content-card"><span class="pill info">確認待ち</span><h3>王城戦担当</h3><dl><div><dt>集結担当</dt><dd>選定中</dd></div><div><dt>砲台担当</dt><dd>TKN / HWS</dd></div><div><dt>外交担当</dt><dd>xox</dd></div></dl></article>
-        </div>
+      <section id="minutes" class="page" data-page="minutes">
+        <div class="page-title"><div><p class="eyebrow">MINUTES</p><h2>会議議事録</h2></div></div>
+        <div id="minutesList" class="stack"></div>
       </section>
 
-      <section class="page" data-page="admin">
-        <div class="page-toolbar"><button class="back-button" data-go="more">←</button><div><p class="eyebrow">ADMIN</p><h2>管理画面</h2></div></div>
-        <div id="adminLocked" class="content-card centered">
-          <div class="lock-icon">🔐</div>
-          <h3>管理者認証</h3>
-          <p class="muted">デモ用パスコード：2580</p>
-          <input id="adminPassword" type="password" inputmode="numeric" placeholder="パスコード" maxlength="12">
-          <button class="primary-button full" id="adminLogin">ログイン</button>
-          <p id="loginError" class="error-text"></p>
+      <section id="announcements" class="page" data-page="announcements">
+        <div class="page-title"><div><p class="eyebrow">NEWS</p><h2>お知らせ</h2></div></div>
+        <div id="announcementList" class="stack"></div>
+      </section>
+
+      <section id="admin" class="page" data-page="admin">
+        <div class="page-title"><div><p class="eyebrow">ADMIN</p><h2>管理画面</h2></div></div>
+        <div id="adminLocked" class="panel center-panel">
+          <h3>管理者ログイン</h3>
+          <p class="muted">デモ用パスコードを入力してください。</p>
+          <form id="loginForm" class="form-stack">
+            <input id="adminPasscode" type="password" inputmode="numeric" autocomplete="off" placeholder="パスコード">
+            <button class="primary-btn" type="submit">ログイン</button>
+          </form>
+          <p id="loginMessage" class="error-text" aria-live="polite"></p>
         </div>
-
-        <div id="adminPanel" class="hidden">
+        <div id="adminPanel" hidden>
           <div class="admin-tabs">
-            <button class="active" data-admin-tab="task">タスク</button>
-            <button data-admin-tab="notice">お知らせ</button>
-            <button data-admin-tab="rule">ルール</button>
-            <button data-admin-tab="minute">議事録</button>
+            <button type="button" class="chip active" data-admin-tab="task">タスク追加</button>
+            <button type="button" class="chip" data-admin-tab="announcement">お知らせ</button>
+            <button type="button" class="chip" data-admin-tab="rule">ルール</button>
           </div>
-
-          <form id="taskForm" class="admin-form active" data-admin-form="task">
-            <input id="taskTitleInput" required placeholder="タスク名">
-            <input id="taskOwnerInput" required placeholder="担当者・同盟">
-            <div class="two-column"><input id="taskDeadlineInput" type="date" required><select id="taskPriorityInput"><option>高</option><option>中</option><option>低</option></select></div>
-            <select id="taskStatusInput"><option>未着手</option><option>対応中</option><option>確認待ち</option><option>完了</option></select>
-            <textarea id="taskNoteInput" placeholder="備考"></textarea>
-            <button class="primary-button full" type="submit">タスクを追加</button>
-          </form>
-
-          <form id="noticeForm" class="admin-form" data-admin-form="notice">
-            <input id="noticeTitleInput" required placeholder="お知らせタイトル">
-            <textarea id="noticeBodyInput" required placeholder="内容"></textarea>
-            <select id="noticeLevelInput"><option value="important">重要</option><option value="normal">通常</option></select>
-            <button class="primary-button full" type="submit">お知らせを追加</button>
-          </form>
-
-          <form id="ruleForm" class="admin-form" data-admin-form="rule">
-            <input id="ruleTitleInput" required placeholder="ルール名">
-            <select id="ruleCategoryInput"><option>SVS</option><option>王城戦</option><option>都市攻撃</option><option>移民</option></select>
-            <textarea id="ruleBodyInput" required placeholder="ルール内容"></textarea>
-            <input id="ruleStartInput" type="date" required>
-            <button class="primary-button full" type="submit">ルールを追加</button>
-          </form>
-
-          <form id="minuteForm" class="admin-form" data-admin-form="minute">
-            <input id="minuteTitleInput" required placeholder="会議名">
-            <input id="minuteDateInput" type="date" required>
-            <input id="minuteMembersInput" placeholder="参加者">
-            <textarea id="minuteDecisionInput" required placeholder="決定事項（改行で区切る）"></textarea>
-            <textarea id="minuteNextInput" placeholder="次回までのタスク（改行で区切る）"></textarea>
-            <button class="primary-button full" type="submit">議事録を追加</button>
-          </form>
-
-          <button id="resetDataButton" class="danger-button full">データを初期状態に戻す</button>
+          <section class="panel admin-form active" data-admin-form="task">
+            <h3>タスク追加</h3>
+            <form id="taskForm" class="form-stack">
+              <input name="title" required placeholder="タスク名">
+              <input name="owner" required placeholder="担当者・同盟">
+              <input name="due" type="date" required>
+              <select name="priority"><option>高</option><option selected>中</option><option>低</option></select>
+              <select name="status"><option>未着手</option><option>対応中</option><option>確認待ち</option><option>完了</option></select>
+              <textarea name="note" placeholder="備考"></textarea>
+              <button class="primary-btn" type="submit">保存</button>
+            </form>
+          </section>
+          <section class="panel admin-form" data-admin-form="announcement">
+            <h3>お知らせ追加</h3>
+            <form id="announcementForm" class="form-stack">
+              <input name="title" required placeholder="タイトル">
+              <textarea name="body" required placeholder="内容"></textarea>
+              <select name="level"><option value="important">重要</option><option value="normal">通常</option></select>
+              <button class="primary-btn" type="submit">保存</button>
+            </form>
+          </section>
+          <section class="panel admin-form" data-admin-form="rule">
+            <h3>ルール追加</h3>
+            <form id="ruleForm" class="form-stack">
+              <input name="title" required placeholder="ルール名">
+              <input name="category" required placeholder="カテゴリー">
+              <textarea name="body" required placeholder="内容"></textarea>
+              <button class="primary-btn" type="submit">保存</button>
+            </form>
+          </section>
+          <button id="adminLogout" class="danger-btn" type="button">管理者ログアウト</button>
         </div>
       </section>
     </main>
 
     <nav class="bottom-nav" aria-label="メインメニュー">
-      <button class="active" data-go="home"><span>🏠</span><small>ホーム</small></button>
-      <button data-go="tasks"><span>✅</span><small>タスク</small></button>
-      <button data-go="rules"><span>📘</span><small>ルール</small></button>
-      <button data-go="minutes"><span>📝</span><small>議事録</small></button>
-      <button data-go="more"><span>☰</span><small>その他</small></button>
+      <button class="nav-btn active" type="button" data-nav="home"><span>⌂</span><small>ホーム</small></button>
+      <button class="nav-btn" type="button" data-nav="tasks"><span>✓</span><small>タスク</small></button>
+      <button class="nav-btn" type="button" data-nav="rules"><span>≡</span><small>ルール</small></button>
+      <button class="nav-btn" type="button" data-nav="minutes"><span>▤</span><small>議事録</small></button>
+      <button class="nav-btn" type="button" data-nav="admin"><span>⚙</span><small>管理</small></button>
     </nav>
   </div>
 
-  <dialog id="noticeDialog">
-    <button class="dialog-close" id="closeNoticeButton">×</button>
-    <h2>お知らせ</h2>
-    <div id="dialogNoticeList" class="stack"></div>
-  </dialog>
-
-  <div id="sessionWarning" class="session-warning" role="alert">
-    <p>無操作タイムアウトまで残り5分です。</p>
-    <button id="extendSessionButton" type="button">延長する</button>
-  </div>
-
-  <div id="sessionOverlay" class="session-overlay" role="dialog" aria-modal="true">
-    <div class="session-box">
-      <div class="lock-icon">⏱️</div>
+  <div id="timeoutModal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <span class="modal-icon">⏱</span>
       <h2>セッションが終了しました</h2>
-      <p class="muted">30分間操作がなかったため、自動更新とデータ取得を停止しました。</p>
-      <button id="resumeSessionButton" class="primary-button full" type="button">再開して最新データを取得</button>
+      <p>30分間操作がなかったため、自動更新とデータ取得を停止しました。</p>
+      <button id="resumeSession" class="primary-btn" type="button">再開して最新データを取得</button>
     </div>
   </div>
 
-  <script>
-const STORAGE_KEY = 'kingdom_ops_mobile_v1';
-const REFRESH_INTERVAL_MS = 60 * 60 * 1000;
-const INACTIVITY_TIMEOUT_MS = 30 * 60 * 1000;
-const WARNING_BEFORE_MS = 5 * 60 * 1000;
-let refreshTimer = null;
-let inactivityTimer = null;
-let warningTimer = null;
-let sessionTimedOut = false;
-let lastRefreshAt = null;
-const initialData = {
-  notices:[
-    {id:1,title:'SVS都市攻撃ルールを改定しました',body:'適用開始は2026年8月1日です。灰色・赤色エリアの扱いを明確化しました。',level:'important',date:'2026/07/29'},
-    {id:2,title:'移民募集の回答期限',body:'各同盟は8月3日21:00までに候補者一覧を提出してください。',level:'normal',date:'2026/07/29'},
-    {id:3,title:'次回王国VCミーティング',body:'8月2日22:00開始。議題は王城担当とSVS役割分担です。',level:'normal',date:'2026/07/28'}
-  ],
-  tasks:[
-    {id:1,title:'SVSルール英訳',owner:'外交担当',deadline:'2026-07-30',priority:'高',status:'対応中',note:'Discord投稿用'},
-    {id:2,title:'王城戦の担当決定',owner:'各同盟R5',deadline:'2026-08-02',priority:'高',status:'確認待ち',note:'集結・砲台・補欠を決定'},
-    {id:3,title:'同盟別戦力調査',owner:'TKN / HWS / xox',deadline:'2026-07-31',priority:'中',status:'対応中',note:'FC帯と参加可能時間'},
-    {id:4,title:'移民候補者確認',owner:'移民担当',deadline:'2026-08-03',priority:'中',status:'未着手',note:'戦力・活動時間・協調性'},
-    {id:5,title:'会議議事録公開',owner:'記録担当',deadline:'2026-07-27',priority:'低',status:'完了',note:'7月26日分'}
-  ],
-  rules:[
-    {id:1,title:'SVS前の都市攻撃禁止',category:'SVS',body:'11:00 UTCから18:00 UTCまで、敵王国への都市攻撃を禁止します。',start:'2026-08-01'},
-    {id:2,title:'王城戦中の禁止エリア',category:'王城戦',body:'王城戦中は、灰色エリアおよび赤色エリア内の都市攻撃を禁止します。',start:'2026-08-01'},
-    {id:3,title:'攻撃可能な炉レベル差',category:'都市攻撃',body:'自身より炉レベルが4以上低いプレイヤーへの攻撃は禁止します。',start:'2026-08-01'},
-    {id:4,title:'移民審査基準',category:'移民',body:'戦力だけでなく活動時間・協調性・過去のトラブル履歴を確認します。',start:'2026-07-20'}
-  ],
-  minutes:[
-    {id:1,title:'2026年7月26日 王国VC会議',date:'2026-07-26',members:'TKN、HWS、xox、AAA 代表者',decisions:['VCミーティングを王城戦後の日曜に定期開催する。','SVSの役割分担を事前に一覧化する。','鯖ルールの改定履歴をポータル上に保存する。'],next:['外交担当：SVSルール英訳','各同盟R5：王城戦参加可能人数の提出']}
-  ],
-  history:[
-    {id:1,date:'2026/07/29',title:'SVS都市攻撃ルール改定',body:'灰色・赤色エリアでの攻撃禁止を明文化。適用開始は8月1日。'},
-    {id:2,date:'2026/07/20',title:'移民審査基準を更新',body:'活動時間・協調性・過去のトラブル履歴を確認項目に追加。'},
-    {id:3,date:'2026/07/12',title:'季節イベント温存方針',body:'箱主優先、指名枠は最低限タスクのみとする方針を追加。'}
-  ]
-};
-function deepCopy(value){return JSON.parse(JSON.stringify(value));}
-let data = loadData();
-let adminUnlocked = false;
-function loadData(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)) || deepCopy(initialData)}catch(e){return deepCopy(initialData)}}
-function saveData(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch(e){}renderAll();markRefresh('保存内容を反映')}
-function formatDateTime(date){return new Intl.DateTimeFormat('ja-JP',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(date)}
-function markRefresh(reason){lastRefreshAt=new Date();document.getElementById('lastRefreshText').textContent='最終取得：'+formatDateTime(lastRefreshAt);document.getElementById('refreshStatus').textContent='データ更新：'+reason}
-function fetchLatestData(reason){if(sessionTimedOut||document.hidden)return;data=loadData();renderAll();markRefresh(reason||'最新データを取得')}
-function stopAutoRefresh(){if(refreshTimer){clearInterval(refreshTimer);refreshTimer=null}}
-function startAutoRefresh(){stopAutoRefresh();if(sessionTimedOut||document.hidden)return;refreshTimer=setInterval(function(){fetchLatestData('1時間ごとの自動取得')},REFRESH_INTERVAL_MS)}
-function clearSessionTimers(){if(inactivityTimer)clearTimeout(inactivityTimer);if(warningTimer)clearTimeout(warningTimer);inactivityTimer=null;warningTimer=null}
-function resetInactivityTimer(){if(sessionTimedOut)return;clearSessionTimers();document.getElementById('sessionWarning').classList.remove('active');warningTimer=setTimeout(function(){if(!document.hidden&&!sessionTimedOut)document.getElementById('sessionWarning').classList.add('active')},INACTIVITY_TIMEOUT_MS-WARNING_BEFORE_MS);inactivityTimer=setTimeout(timeoutSession,INACTIVITY_TIMEOUT_MS)}
-function timeoutSession(){sessionTimedOut=true;adminUnlocked=false;stopAutoRefresh();clearSessionTimers();document.getElementById('sessionWarning').classList.remove('active');document.getElementById('sessionOverlay').classList.add('active');document.getElementById('adminPanel').classList.add('hidden');document.getElementById('adminLocked').classList.remove('hidden');document.getElementById('adminPassword').value='';renderAll()}
-function resumeSession(){sessionTimedOut=false;document.getElementById('sessionOverlay').classList.remove('active');fetchLatestData('セッション再開時に取得');resetInactivityTimer();startAutoRefresh()}
-function uid(){return Date.now()+Math.floor(Math.random()*1000)}
-function esc(v=''){return String(v).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
-function fmtDate(v){if(!v)return '未設定';const d=new Date(v+'T00:00:00');return `${d.getMonth()+1}/${d.getDate()}`}
-function pillClass(value){return value==='高'?'high':value==='中'?'medium':value==='低'?'low':value==='完了'?'done':value==='対応中'?'warning':'info'}
-function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.dataset.page===page));document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===page || (['history','events','admin'].includes(page)&&b.dataset.go==='more')));document.getElementById('pageTitle').textContent=page==='home'?'王国運営ポータル':document.querySelector(`.page[data-page="${page}"] h2`)?.textContent||'王国運営ポータル';window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-function renderNotices(){const html=data.notices.map(n=>`<article class="notice-card ${n.level==='important'?'important':''}"><div class="task-footer" style="margin:0 0 9px;padding:0;border:0"><span class="pill ${n.level==='important'?'important':'info'}">${n.level==='important'?'重要':'お知らせ'}</span><small>${esc(n.date)}</small></div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>${adminUnlocked?`<button class="delete-button" onclick="removeItem('notices',${n.id})">削除</button>`:''}</article>`).join('');document.getElementById('noticeList').innerHTML=html||empty('お知らせはありません');document.getElementById('dialogNoticeList').innerHTML=html||empty('お知らせはありません')}
-function taskCard(t){return `<article class="task-card"><div class="task-footer" style="margin:0 0 8px;padding:0;border:0"><span class="pill ${pillClass(t.priority)}">優先度 ${esc(t.priority)}</span><span class="pill ${pillClass(t.status)}">${esc(t.status)}</span></div><h3>${esc(t.title)}</h3><p>${esc(t.note||'備考なし')}</p><div class="task-meta"><span class="pill info">担当 ${esc(t.owner)}</span><span class="pill info">期限 ${fmtDate(t.deadline)}</span></div>${adminUnlocked?`<div class="task-footer"><select onchange="changeTaskStatus(${t.id},this.value)">${['未着手','対応中','確認待ち','完了'].map(s=>`<option ${s===t.status?'selected':''}>${s}</option>`).join('')}</select><button class="delete-button" onclick="removeItem('tasks',${t.id})">削除</button></div>`:''}</article>`}
-function renderTasks(){const filter=document.getElementById('taskFilter').value;const list=data.tasks.filter(t=>filter==='all'||t.status===filter);document.getElementById('taskList').innerHTML=list.map(taskCard).join('')||empty('該当するタスクはありません');document.getElementById('priorityTaskList').innerHTML=data.tasks.filter(t=>t.status!=='完了').sort((a,b)=>({高:0,中:1,低:2}[a.priority]-({高:0,中:1,低:2}[b.priority]))).slice(0,3).map(taskCard).join('')||empty('未完了タスクはありません')}
-function renderRules(){const filter=document.getElementById('ruleFilter').value;const list=data.rules.filter(r=>filter==='all'||r.category===filter);document.getElementById('ruleList').innerHTML=list.map(r=>`<article class="rule-card"><span class="category">${esc(r.category)}</span><h3>${esc(r.title)}</h3><p>${esc(r.body)}</p><div class="rule-meta"><span class="pill info">適用 ${fmtDate(r.start)}</span></div>${adminUnlocked?`<button class="delete-button" onclick="removeItem('rules',${r.id})">削除</button>`:''}</article>`).join('')||empty('該当するルールはありません')}
-function renderMinutes(){document.getElementById('minuteList').innerHTML=data.minutes.map(m=>`<article class="minute-card"><span class="pill info">${fmtDate(m.date)}</span><h3>${esc(m.title)}</h3><p>参加：${esc(m.members||'未記入')}</p><strong>決定事項</strong><ul>${m.decisions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${m.next.length?`<strong>次回までのタスク</strong><ul>${m.next.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${adminUnlocked?`<button class="delete-button" onclick="removeItem('minutes',${m.id})">削除</button>`:''}</article>`).join('')||empty('議事録はありません')}
-function renderHistory(){document.getElementById('historyList').innerHTML=data.history.map(h=>`<article><small>${esc(h.date)}</small><h3>${esc(h.title)}</h3><p class="muted">${esc(h.body)}</p></article>`).join('')||empty('履歴はありません')}
-function renderStats(){document.getElementById('pendingCount').textContent=data.tasks.filter(t=>t.status!=='完了').length;document.getElementById('workingCount').textContent=data.tasks.filter(t=>t.status==='対応中').length;document.getElementById('ruleCount').textContent=data.rules.length;document.getElementById('minuteCount').textContent=data.minutes.length}
-function renderAll(){renderNotices();renderTasks();renderRules();renderMinutes();renderHistory();renderStats()}
-function empty(text){return `<div class="empty-state">${esc(text)}</div>`}
-window.removeItem=(key,id)=>{if(confirm('削除しますか？')){data[key]=data[key].filter(x=>x.id!==id);saveData()}};
-window.changeTaskStatus=(id,status)=>{const t=data.tasks.find(x=>x.id===id);if(t){t.status=status;saveData()}};
-document.getElementById('taskFilter').addEventListener('change',renderTasks);document.getElementById('ruleFilter').addEventListener('change',renderRules);
-const dialog=document.getElementById('noticeDialog');
-function openNoticeDialog(){
-  if(typeof dialog.showModal==='function'){dialog.showModal();}
-  else{dialog.setAttribute('open','open');dialog.classList.add('dialog-fallback');}
-}
-function closeNoticeDialog(){
-  if(typeof dialog.close==='function'){dialog.close();}
-  else{dialog.removeAttribute('open');dialog.classList.remove('dialog-fallback');}
-}
-document.getElementById('openNoticeButton').addEventListener('click',openNoticeDialog);
-document.getElementById('closeNoticeButton').addEventListener('click',closeNoticeDialog);
-document.getElementById('adminLogin').addEventListener('click',()=>{if(document.getElementById('adminPassword').value==='2580'){adminUnlocked=true;document.getElementById('adminLocked').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden');renderAll()}else document.getElementById('loginError').textContent='パスコードが違います。'});
-document.querySelectorAll('[data-admin-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-admin-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('[data-admin-form]').forEach(f=>f.classList.toggle('active',f.dataset.adminForm===b.dataset.adminTab))}));
-document.getElementById('taskForm').addEventListener('submit',e=>{e.preventDefault();data.tasks.unshift({id:uid(),title:document.getElementById('taskTitleInput').value,owner:document.getElementById('taskOwnerInput').value,deadline:document.getElementById('taskDeadlineInput').value,priority:document.getElementById('taskPriorityInput').value,status:document.getElementById('taskStatusInput').value,note:document.getElementById('taskNoteInput').value});e.target.reset();saveData();alert('タスクを追加しました')});
-document.getElementById('noticeForm').addEventListener('submit',e=>{e.preventDefault();data.notices.unshift({id:uid(),title:document.getElementById('noticeTitleInput').value,body:document.getElementById('noticeBodyInput').value,level:document.getElementById('noticeLevelInput').value,date:new Date().toLocaleDateString('ja-JP')});e.target.reset();saveData();alert('お知らせを追加しました')});
-document.getElementById('ruleForm').addEventListener('submit',e=>{e.preventDefault();data.rules.unshift({id:uid(),title:document.getElementById('ruleTitleInput').value,category:document.getElementById('ruleCategoryInput').value,body:document.getElementById('ruleBodyInput').value,start:document.getElementById('ruleStartInput').value});data.history.unshift({id:uid(),date:new Date().toLocaleDateString('ja-JP'),title:`${document.getElementById('ruleTitleInput').value}を追加`,body:`${document.getElementById('ruleCategoryInput').value}ルールとして追加。`});e.target.reset();saveData();alert('ルールを追加しました')});
-document.getElementById('minuteForm').addEventListener('submit',e=>{e.preventDefault();data.minutes.unshift({id:uid(),title:document.getElementById('minuteTitleInput').value,date:document.getElementById('minuteDateInput').value,members:document.getElementById('minuteMembersInput').value,decisions:document.getElementById('minuteDecisionInput').value.split('\n').filter(Boolean),next:document.getElementById('minuteNextInput').value.split('\n').filter(Boolean)});e.target.reset();saveData();alert('議事録を追加しました')});
-document.getElementById('resetDataButton').addEventListener('click',()=>{if(confirm('追加・編集した内容をすべて初期状態に戻しますか？')){data=deepCopy(initialData);saveData()}});
-document.getElementById('manualRefreshButton').addEventListener('click',function(){fetchLatestData('手動で取得');resetInactivityTimer()});
-document.getElementById('extendSessionButton').addEventListener('click',resetInactivityTimer);
-document.getElementById('resumeSessionButton').addEventListener('click',resumeSession);
-['pointerdown','keydown','touchstart','scroll'].forEach(function(eventName){window.addEventListener(eventName,resetInactivityTimer,{passive:true})});
-document.addEventListener('visibilitychange',function(){if(document.hidden){stopAutoRefresh();document.getElementById('refreshStatus').textContent='データ更新：バックグラウンド中は停止'}else if(!sessionTimedOut){fetchLatestData('画面復帰時に取得');startAutoRefresh();resetInactivityTimer()}});
-window.addEventListener('beforeunload',stopAutoRefresh);
-renderAll();
-markRefresh('サイトを開いた時に取得');
-resetInactivityTimer();
-startAutoRefresh();
-
-</script>
+  <div id="warningToast" class="toast" hidden>5分後にセッションが終了します。</div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
