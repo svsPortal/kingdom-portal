@@ -83,17 +83,18 @@ document.addEventListener("change",e=>{
  if(prioritySelect)changeTaskPriority(prioritySelect.dataset.taskPriority,prioritySelect.value,prioritySelect);
 });
 $("moreBtn").onclick=()=>$("moreMenu").classList.toggle("show");
+$("taskGenreFilter").onchange=renderTaskDashboard;
 document.addEventListener("click",e=>{
  const t=e.target.closest("[data-toggle-genre]");
  if(t){const g=t.dataset.toggleGenre;closedGenres.has(g)?closedGenres.delete(g):closedGenres.add(g);renderTaskDashboard();return}
  const j=e.target.closest("[data-genre-jump]");
- if(j){selectedTaskGenre=j.dataset.genre||"";$("taskGenreFilter").value=selectedTaskGenre;renderTaskDashboard();setTimeout(()=>$("tasksList").scrollIntoView({behavior:"smooth",block:"start"}),30);return}
+ if(j){$("taskGenreFilter").value=j.dataset.genre||"";renderTaskDashboard();setTimeout(()=>$("tasksList").scrollIntoView({behavior:"smooth",block:"start"}),30);return}
  const h=e.target.closest("[data-home-genre]");
- if(h){selectedTaskGenre=h.dataset.homeGenre||"";setPage("tasks");$("taskGenreFilter").value=selectedTaskGenre;renderTaskDashboard();setTimeout(()=>$("tasksList").scrollIntoView({behavior:"smooth",block:"start"}),50);return}
+ if(h){setPage("tasks");$("taskGenreFilter").value=h.dataset.homeGenre||"";renderTaskDashboard();setTimeout(()=>$("tasksList").scrollIntoView({behavior:"smooth",block:"start"}),50);return}
 });
 ["taskStatusFilter","taskSearch"].forEach(id=>document.addEventListener("input",e=>{if(e.target.id===id)renderTaskDashboard()}));
-document.addEventListener("change",e=>{if(e.target.id==="taskGenreFilter"){selectedTaskGenre=e.target.value||"";renderTaskDashboard()}});
-document.addEventListener("click",e=>{if(e.target.id==="openAllGenres"){closedGenres.clear();selectedTaskGenre="";$("taskGenreFilter").value="";renderTaskDashboard()}});
+document.addEventListener("change",e=>{if(e.target.id==="taskGenreFilter")renderTaskDashboard()});
+document.addEventListener("click",e=>{if(e.target.id==="openAllGenres"){closedGenres.clear();$("taskGenreFilter").value="";renderTaskDashboard()}});
 document.addEventListener("input",e=>{if(e.target.id==="ruleGenreFilter"||e.target.id==="ruleSearch")renderRules()});
 document.addEventListener("click",e=>{
  const t=e.target.closest("[data-toggle-rule-genre]");if(t){const g=t.dataset.toggleRuleGenre;closedRuleGenres.has(g)?closedRuleGenres.delete(g):closedRuleGenres.add(g);renderRules()}
@@ -137,13 +138,13 @@ function renderNotices(id,arr){$(id).innerHTML=arr.length?arr.map(x=>`<article c
 function replyCount(id){return Array.isArray(replyCache[id]?.items)?replyCache[id].items.length:null}
 const GENRES=["SVS","王城戦","キルイベ","箱管理","同盟","王国","メンバー管理","その他"];
 const GENRE_ICONS={"SVS":"⚔️","王城戦":"♛","キルイベ":"🗡️","箱管理":"📦","同盟":"🛡️","王国":"🏰","メンバー管理":"👥","その他":"•••"};
-let closedGenres=new Set(),selectedTaskGenre="";
+let closedGenres=new Set();
 function normalizeGenre(g){return GENRES.includes(g)?g:"その他"}
 function taskStatusClass(s){return s==="完了"?"done":s==="未着手"?"working":s==="保留"?"mid":"working"}
 function taskCard(x){const statuses=["未着手","対応中","確認待ち","保留","完了"],priorities=["高","中","低"],rc=replyCount(x.id);return `<article class="task-row"><div class="task-main"><span class="tag ${x.priority==="高"?"high":x.priority==="中"?"mid":"low"}">${esc(x.priority||"中")}</span><div><div class="task-title">${esc(x.title)}</div>${x.note?`<div class="task-note">${esc(x.note).replace(/\n/g,"<br>")}</div>`:""}</div><span class="tag status-tag ${taskStatusClass(x.status)}">${esc(x.status||"未着手")}</span><span class="task-person">👤 ${esc(x.assignee||"未定")}</span><span class="task-deadline">▣ ${esc(x.deadline||"未定")}</span><button class="reply-bubble" data-open-replies="${x.id}">💬 ${rc===null?"—":rc}</button></div>${isAdmin?`<div class="task-admin"><div class="admin-row">${adminActions("tasks",x.id)}</div><div class="status-edit"><label>状態</label><select data-task-status="${x.id}">${statuses.map(st=>`<option value="${st}" ${st===(x.status||"未着手")?"selected":""}>${st}</option>`).join("")}</select><label>優先度</label><select data-task-priority="${x.id}">${priorities.map(pr=>`<option value="${pr}" ${pr===(x.priority||"中")?"selected":""}>${pr}</option>`).join("")}</select></div></div>`:""}</article>`}
 function renderTasks(id,arr,grouped=false){$(id).innerHTML=arr.length?arr.map(taskCard).join(""):'<div class="empty">タスクはまだありません</div>'}
 function renderTaskDashboard(){
- const status=$('taskStatusFilter')?.value||"",genre=selectedTaskGenre||$('taskGenreFilter')?.value||"",q=($('taskSearch')?.value||"").trim().toLowerCase();let arr=data.tasks.filter(x=>(!status||x.status===status)&&(!genre||normalizeGenre(x.genre)===genre)&&(!q||[x.title,x.note,x.assignee,x.genre].some(v=>String(v||"").toLowerCase().includes(q))));
+ const status=$('taskStatusFilter')?.value||"",genre=$('taskGenreFilter')?.value||"",q=($('taskSearch')?.value||"").trim().toLowerCase();let arr=data.tasks.filter(x=>(!status||x.status===status)&&(!genre||normalizeGenre(x.genre)===genre)&&(!q||[x.title,x.note,x.assignee,x.genre].some(v=>String(v||"").toLowerCase().includes(q))));
  const counts={all:data.tasks.length};["未着手","対応中","確認待ち","保留","完了"].forEach(s=>counts[s]=data.tasks.filter(x=>x.status===s).length);$('taskStats').innerHTML=[['全タスク',counts.all],['未着手',counts['未着手']],['対応中',counts['対応中']],['確認待ち',counts['確認待ち']],['保留',counts['保留']],['完了',counts['完了']]].map(([a,b])=>`<div class="task-stat"><span>${a}</span><b>${b}</b></div>`).join('');
  const gs=$('taskGenreFilter');if(gs&&gs.options.length===1)GENRES.forEach(g=>gs.insertAdjacentHTML('beforeend',`<option>${g}</option>`));$('genreSummary').innerHTML=GENRES.map(g=>{const n=data.tasks.filter(x=>normalizeGenre(x.genre)===g&&x.status!=="完了").length;return `<button class="genre-pill ${genre===g?'active':''}" data-genre-jump="${g}">${GENRE_ICONS[g]} ${g}<b>${n}</b></button>`}).join('');
  $('tasksList').innerHTML=GENRES.map(g=>{const items=arr.filter(x=>normalizeGenre(x.genre)===g);if(!items.length)return'';const open=!closedGenres.has(g);const un=items.filter(x=>x.status!=="完了").length;return `<section class="genre-group" id="genre-${encodeURIComponent(g)}"><button class="genre-head" data-toggle-genre="${g}"><span class="genre-head-left"><span>${GENRE_ICONS[g]}</span><span>${g}</span><span class="genre-count">未完了 ${un}</span></span><span>${open?'⌃':'⌄'}</span></button><div class="genre-body ${open?'':'closed'}">${items.map(taskCard).join('')}</div></section>`}).join('')||'<div class="empty">条件に一致するタスクはありません</div>';
