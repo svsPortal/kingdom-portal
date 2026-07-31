@@ -77,13 +77,14 @@ function fmt(v){if(!v)return"";if(v.toDate)return v.toDate().toLocaleString("ja-
 function setPage(name){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));$(name+"Page").classList.add("active");document.querySelectorAll(".nav [data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===name));$("moreMenu").classList.remove("show");window.scrollTo({top:0,behavior:"smooth"})}
 document.addEventListener("click",e=>{const p=e.target.closest("[data-page]");if(p)setPage(p.dataset.page);const c=e.target.closest("[data-close]");if(c)$(c.dataset.close).classList.remove("show");const o=e.target.closest("[data-open-form]");if(o)openForm(o.dataset.openForm);const d=e.target.closest("[data-delete]");if(d)removeItem(d.dataset.collection,d.dataset.delete);const ed=e.target.closest("[data-edit]");if(ed)openForm(ed.dataset.collection,ed.dataset.edit);const r=e.target.closest("[data-open-replies]");if(r)openReplies(r.dataset.openReplies);const rd=e.target.closest("[data-delete-reply]");if(rd)removeReply(rd.dataset.taskId,rd.dataset.deleteReply);const re=e.target.closest("[data-edit-reply]");if(re)editReply(re.dataset.taskId,re.dataset.editReply)});
 document.addEventListener("change",e=>{
- const statusSelect=e.target.closest("[data-task-status]");
- if(statusSelect)changeTaskStatus(statusSelect.dataset.taskStatus,statusSelect.value,statusSelect);
- const prioritySelect=e.target.closest("[data-task-priority]");
- if(prioritySelect)changeTaskPriority(prioritySelect.dataset.taskPriority,prioritySelect.value,prioritySelect);
+ const t=e.target;
+ if(t.matches("[data-task-status]")){changeTaskStatus(t.dataset.taskStatus,t.value,t);return}
+ if(t.matches("[data-task-priority]")){changeTaskPriority(t.dataset.taskPriority,t.value,t);return}
+ if(t.id==="taskGenreFilter"||t.id==="taskStatusFilter"){renderTaskDashboard();return}
+ if(t.id==="ruleGenreFilter")renderRules();
 });
 $("moreBtn").onclick=()=>$("moreMenu").classList.toggle("show");
-$("taskGenreFilter").onchange=renderTaskDashboard;
+
 document.addEventListener("click",e=>{
  const t=e.target.closest("[data-toggle-genre]");
  if(t){const g=t.dataset.toggleGenre;closedGenres.has(g)?closedGenres.delete(g):closedGenres.add(g);renderTaskDashboard();return}
@@ -92,10 +93,10 @@ document.addEventListener("click",e=>{
  const h=e.target.closest("[data-home-genre]");
  if(h){setPage("tasks");$("taskGenreFilter").value=h.dataset.homeGenre||"";renderTaskDashboard();setTimeout(()=>$("tasksList").scrollIntoView({behavior:"smooth",block:"start"}),50);return}
 });
-["taskStatusFilter","taskSearch"].forEach(id=>document.addEventListener("input",e=>{if(e.target.id===id)renderTaskDashboard()}));
-document.addEventListener("change",e=>{if(e.target.id==="taskGenreFilter")renderTaskDashboard()});
+document.addEventListener("input",e=>{if(e.target.id==="taskSearch")renderTaskDashboard()});
+
 document.addEventListener("click",e=>{if(e.target.id==="openAllGenres"){closedGenres.clear();$("taskGenreFilter").value="";renderTaskDashboard()}});
-document.addEventListener("input",e=>{if(e.target.id==="ruleGenreFilter"||e.target.id==="ruleSearch")renderRules()});
+document.addEventListener("input",e=>{if(e.target.id==="ruleSearch")renderRules()});
 document.addEventListener("click",e=>{
  const t=e.target.closest("[data-toggle-rule-genre]");if(t){const g=t.dataset.toggleRuleGenre;closedRuleGenres.has(g)?closedRuleGenres.delete(g):closedRuleGenres.add(g);renderRules()}
  const j=e.target.closest("[data-rule-genre-jump]");if(j){$("ruleGenreFilter").value=j.dataset.ruleGenreJump;renderRules();setTimeout(()=>$('rulesList').scrollIntoView({behavior:"smooth",block:"start"}),30)}
@@ -235,27 +236,43 @@ $("contentForm").onsubmit=async e=>{e.preventDefault();if(!isAdmin)return;const 
 }finally{submit.disabled=false}};
 
 async function changeTaskStatus(id,status,selectEl){
- if(!isAdmin)return;
+ if(!isAdmin){toast("管理者ログインが必要です");renderTaskDashboard();return}
+ const task=data.tasks.find(x=>x.id===id);
+ if(!task){toast("対象タスクが見つかりません");renderTaskDashboard();return}
+ const previous=task.status||"未着手";
  selectEl.disabled=true;
  try{
-  await updateDoc(doc(db,"tasks",id),{status:status,updatedAt:serverTimestamp()});
-  const task=data.tasks.find(x=>x.id===id);if(task)task.status=status;
-  render();try{localStorage.setItem(CACHE_KEY,JSON.stringify(data))}catch{}toast("状態を「"+status+"」に変更しました");
+  await updateDoc(doc(db,"tasks",id),{status,updatedAt:serverTimestamp()});
+  task.status=status;
+  try{localStorage.setItem(CACHE_KEY,JSON.stringify(data))}catch{}
+  render();
+  toast("状態を「"+status+"」に変更しました");
  }catch(err){
-  console.error(err);toast("状態を変更できませんでした: "+(err.code||"unknown"));
-  loadCache();
+  console.error(err);
+  task.status=previous;
+  render();
+  const code=err?.code||"unknown";
+  toast(code==="permission-denied"?"Firestoreの書き込み権限がありません":"状態を変更できませんでした: "+code);
  }finally{selectEl.disabled=false}
 }
 async function changeTaskPriority(id,priority,selectEl){
- if(!isAdmin)return;
+ if(!isAdmin){toast("管理者ログインが必要です");renderTaskDashboard();return}
+ const task=data.tasks.find(x=>x.id===id);
+ if(!task){toast("対象タスクが見つかりません");renderTaskDashboard();return}
+ const previous=task.priority||"中";
  selectEl.disabled=true;
  try{
-  await updateDoc(doc(db,"tasks",id),{priority:priority,updatedAt:serverTimestamp()});
-  const task=data.tasks.find(x=>x.id===id);if(task)task.priority=priority;
-  render();try{localStorage.setItem(CACHE_KEY,JSON.stringify(data))}catch{}toast("優先度を「"+priority+"」に変更しました");
+  await updateDoc(doc(db,"tasks",id),{priority,updatedAt:serverTimestamp()});
+  task.priority=priority;
+  try{localStorage.setItem(CACHE_KEY,JSON.stringify(data))}catch{}
+  render();
+  toast("優先度を「"+priority+"」に変更しました");
  }catch(err){
-  console.error(err);toast("優先度を変更できませんでした: "+(err.code||"unknown"));
-  loadCache();
+  console.error(err);
+  task.priority=previous;
+  render();
+  const code=err?.code||"unknown";
+  toast(code==="permission-denied"?"Firestoreの書き込み権限がありません":"優先度を変更できませんでした: "+code);
  }finally{selectEl.disabled=false}
 }
 async function removeItem(col,id){if(!isAdmin||!confirm("削除しますか？"))return;try{await deleteDoc(doc(db,col,id));data[col]=data[col].filter(x=>x.id!==id);render();try{localStorage.setItem(CACHE_KEY,JSON.stringify(data))}catch{}toast("削除しました")}catch(e){console.error(e);toast("削除できませんでした")}}
